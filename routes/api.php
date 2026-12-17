@@ -22,7 +22,8 @@ Route::name('v1.')->prefix('v1')->group(function () {
     Route::get('/restaurant', [RestaurantDishController::class, 'index']);
     
 Route::post('/login', [AuthController::class, 'login']);
-Route::apiResource('orders', OrderController::class);
+Route::apiResource('orders', OrderController::class)
+    ->middleware('auth:sanctum');
     Route::apiResource('dishes', DishController::class)
     ->except(['show', 'update', 'destroy'])
     ->whereNumber('dish');
@@ -49,7 +50,9 @@ Route::delete('/dishes/{dish}', [DishController::class, 'destroy'])
 
 
 Route::get('/orders/{order}/status', OrderStatusController::class)
-    ->whereNumber('order');
+    ->whereNumber('order')
+    ->middleware('auth:sanctum');
+   
 Route::apiResource('restaurants.dishes', RestaurantDishController::class)
     ->only(['index', 'store']);
 });

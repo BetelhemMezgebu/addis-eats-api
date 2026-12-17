@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Restaurant;
+use App\Http\Requests\StoreRestaurantRequest;
 use App\Http\Resources\RestaurantResource;
 
 class RestaurantController extends Controller
@@ -19,5 +20,12 @@ class RestaurantController extends Controller
             ->get();
 
         return RestaurantResource::collection($restaurants);
+    }
+
+    public function store(StoreRestaurantRequest $request)
+    {
+        $restaurant = Restaurant::create($request->validated());
+
+        return new RestaurantResource($restaurant);
     }
 }

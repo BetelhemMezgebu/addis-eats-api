@@ -1,36 +1,37 @@
 <?php
 
 namespace App\Http\Controllers\Api\V1;
+
 use App\Http\Controllers\Controller;
-use App\Models\Order;
-use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
-use App\Http\Resources\MenuCollection;
-use App\Services\OrderService;
+use App\Http\Requests\StoreOrderRequest;
 use App\Http\Resources\OrderResource;
+use App\Models\Order;
+use App\Services\OrderService;
+
 class OrderController extends Controller
 {
     public function __construct(
-    private readonly OrderService $orders,
-) {
-
-}
-public function store(Request $request)
-{
-    $order = $this->orders->place(
-        $request->string('area'),
-        $request->collect('lines'),
-    );
-
-    return (new OrderResource($order))
-        ->response()
-        ->setStatusCode(201);
-}
-    public function show(int $id): Order
-    {
-        $rows = new Collection();      // Illuminate's
-        $menu = new MenuCollection();  // ours, aliased
-        $now  = new \DateTimeImmutable();  // global class
+        private readonly OrderService $orders
+    ) {
     }
- //
+
+    public function store(StoreOrderRequest $request)
+    {
+        $validated = $request->validated();
+
+$order = $this->orders->place(
+    $validated,
+    (int) $request->user()->id
+);
+        return (new OrderResource($order))
+            ->response()
+            ->setStatusCode(201);
+    }
+
+    public function show(int $id): OrderResource
+    {
+        $order = Order::with('items.dish')->findOrFail($id);
+
+        return new OrderResource($order);
+    }
 }

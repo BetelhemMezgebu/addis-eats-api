@@ -78,7 +78,7 @@ public function update(UpdateDishRequest $request, Dish $dish)
 {
     $validated = $request->validated();
     $dish->update($validated);
-    return response()->json([
+    return response()->jsexiton([
     'data' => new DishResource($dish),
 ], 200);
 }

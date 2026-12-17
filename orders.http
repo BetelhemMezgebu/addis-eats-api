@@ -1,0 +1,33 @@
+
+@baseUrl = http://127.0.0.1:8000/api/v1
+@token = 14|wi8GUxzyGUMKmhGHTUhU467pEsx0owxpkJ1kkuNK15db256d
+
+### 1. Login
+
+POST {{baseUrl}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "Test12345!"
+}
+
+### 2. Create a new order
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "area": "Bole",
+    "delivery_type": "standard",
+    "contact": "phone",
+    "phone": "0911234567",
+    "lines": [
+        {
+            "dish_id": 1,
+            "qty": 2
+        }
+    ]
+}
